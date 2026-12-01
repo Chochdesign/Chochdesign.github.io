@@ -278,40 +278,46 @@
   currentStripProject();
 
   // ────────────────────────────────────────────────────────────
-  // PROJECTS: one template for every project.
-  // Sidebar: number, name, small info, then the short text.
-  // Main column: the work.
+  // PROJECTS: one template for every project, read like a chapter of a
+  // book. It opens under a heavy rule with its number, name and small
+  // info. Then comes its story (the summary, then Challenge, Approach
+  // and Outcome), which appears word by word as you scroll down to it.
+  // Then the work, centred on the page. On wide screens the number and
+  // the story's small headings sit in the margin on the left.
   // ────────────────────────────────────────────────────────────
-  function railMarkup(p){
+  function chapterMarkup(p){
     const facts = [p.year, p.role, p.dimensions].filter(Boolean).map(f => `<li>${esc(f)}</li>`).join("");
-    const block = (label, text) => text
-      ? `<div class="rail-block"><h3 class="rail-label">${esc(label)}</h3><p>${esc(text)}</p></div>` : "";
+    return `
+      <header class="chapter">
+        <span class="chapter-num"><span>${esc(p.scale)}</span></span>
+        <h2 class="chapter-title" id="project-title-${esc(p.id)}"><span>${esc(p.title)}</span></h2>
+        <ul class="chapter-facts">${facts}</ul>
+      </header>`;
+  }
+  function storyMarkup(p){
+    const beat = (label, text) => text
+      ? `<div class="beat"><h3 class="beat-label">${esc(label)}</h3><p class="beat-text" data-ink>${esc(text)}</p></div>` : "";
     let detail = "";
     if (p.detail) {
       const dt = p.detail;
       let inner = "";
       if (dt.items && dt.switch) {
-        inner = `<p class="switcher" aria-label="${esc(dt.items.join(", "))}">${dt.items.map((it, i) =>
+        inner = `<p class="switcher" data-ink-whole aria-label="${esc(dt.items.join(", "))}">${dt.items.map((it, i) =>
           `<span class="switcher-item${i === 0 ? " is-on" : ""}" aria-hidden="true">${esc(it)}</span>`).join("")}</p>`;
       } else if (dt.items) {
-        inner = `<ul class="rail-detail-list">${dt.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>`;
+        inner = `<ul class="beat-list">${dt.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>`;
       } else {
-        inner = `${dt.image ? `<div class="rail-detail-image"><img src="${esc(dt.image)}" alt="${esc(p.title)} logo" loading="lazy"></div>` : ""}
-                 ${dt.text ? `<p>${esc(dt.text)}</p>` : ""}`;
+        inner = `${dt.image ? `<div class="beat-image"><img src="${esc(dt.image)}" alt="${esc(p.title)} logo" loading="lazy"></div>` : ""}
+                 ${dt.text ? `<p class="beat-text" data-ink>${esc(dt.text)}</p>` : ""}`;
       }
-      detail = `<div class="rail-detail"><h3 class="rail-label">${esc(dt.label)}</h3>${inner}</div>`;
+      detail = `<div class="beat beat--detail"><h3 class="beat-label">${esc(dt.label)}</h3><div class="beat-body">${inner}</div></div>`;
     }
     return `
-      <div class="rail-head">
-        <span class="rail-num">${esc(p.scale)}</span>
-        <h2 class="rail-name">${esc(p.title)}</h2>
-        <ul class="rail-facts">${facts}</ul>
-      </div>
-      <div class="rail-body">
-        ${p.summary ? `<p class="rail-summary">${esc(p.summary)}</p>` : ""}
-        ${block("Challenge", p.challenge)}
-        ${block("Approach", p.process)}
-        ${block(p.outcomeLabel || "Outcome", p.outcome)}
+      <div class="story">
+        ${p.summary ? `<div class="beat beat--lede"><p class="story-lede" data-ink>${esc(p.summary)}</p></div>` : ""}
+        ${beat("Challenge", p.challenge)}
+        ${beat("Approach", p.process)}
+        ${beat(p.outcomeLabel || "Outcome", p.outcome)}
         ${detail}
       </div>`;
   }
@@ -384,20 +390,17 @@
       </div>`;
   }
 
-  // The work, as runs of images: the 3D model, the photos, the spreads,
-  // each bird, the process, each run under its own small heading (the
-  // photos have none). The very first image is the "primary": on
-  // phones it sits between the project's name and its text, and everything
-  // else follows the text. Every image runs the full width of the column,
-  // one under another, never cropped.
-  function mediaMarkup(p){
+  // The work, after the story, as runs: the 3D model, the photos, the
+  // spreads, each bird, the process, each under its own small heading
+  // (the photos have none). It's centred on the page, every image the
+  // width of the main column, one under another, never cropped.
+  function workMarkup(p){
     const runs = [];
-    if (p.model3d && p.model3d.src) runs.push({ bare: true, items: [model3dMarkup(p)] });
+    if (p.model3d && p.model3d.src) runs.push({ label: p.model3d.label, bare: true, items: [model3dMarkup(p)] });
     const spreads = p.spreads || [];
     const photos = (p.images || []).filter(src => spreads.indexOf(src) < 0);
     if (photos.length) runs.push({ items: photos.map((src, i) =>
-      // the first photo loads straight away, as it's near the top of the project
-      `<img src="${esc(src)}" alt="${esc(p.title)}, photo ${i + 1} of ${photos.length}" loading="${i === 0 ? "eager" : "lazy"}" decoding="async">`) });
+      `<img src="${esc(src)}" alt="${esc(p.title)}, photo ${i + 1} of ${photos.length}" loading="lazy" decoding="async">`) });
     if (spreads.length > 1 && (p.slider || p.flipThrough)) {
       runs.push({ label: p.spreadsLabel || p.flipLabel, bare: true, items: [viewerMarkup(p, spreads)] });
     } else if (spreads.length) {
@@ -415,15 +418,12 @@
     if (proc.length) runs.push({ label: "Process", items: proc.map(src =>
       `<img src="${esc(src)}" alt="${esc(p.title)}, process image" loading="lazy" decoding="async">`) });
     const filled = runs.filter(r => r.items.length);
-    if (!filled.length) return { primary: `<div class="media-placeholder">Images coming soon</div>`, secondary: "" };
-
-    const head = r => r.label ? `<h3 class="media-label">${esc(r.label)}</h3>` : "";
-    const stack = items => `<div class="media-stack">${items.join("")}</div>`;
-    const first = filled[0];
-    const primary = first.bare ? head(first) + first.items[0] : head(first) + stack(first.items.slice(0, 1));
-    let secondary = first.items.length > 1 ? stack(first.items.slice(1)) : "";
-    filled.slice(1).forEach(r => { secondary += `<div class="media-run">${head(r)}${r.bare ? r.items.join("") : stack(r.items)}</div>`; });
-    return { primary, secondary };
+    if (!filled.length) return `<div class="run"><div class="run-body"><div class="media-placeholder">Images coming soon</div></div></div>`;
+    return filled.map(r => `
+      <div class="run">
+        ${r.label ? `<h3 class="run-label">${esc(r.label)}</h3>` : ""}
+        <div class="run-body">${r.bare ? r.items.join("") : `<div class="media-stack">${r.items.join("")}</div>`}</div>
+      </div>`).join("");
   }
 
   const workRoot = document.getElementById("work-sections");
@@ -432,14 +432,7 @@
     section.className = "section project";
     section.id = "project-" + p.id;
     section.setAttribute("aria-labelledby", "project-title-" + p.id);
-    const media = mediaMarkup(p);
-    section.innerHTML = `
-      <div class="rail">${railMarkup(p)}</div>
-      <div class="section-main">
-        <div class="media-primary">${media.primary}</div>
-        ${media.secondary ? `<div class="media-secondary">${media.secondary}</div>` : ""}
-      </div>`;
-    section.querySelector(".rail-name").id = "project-title-" + p.id;
+    section.innerHTML = chapterMarkup(p) + storyMarkup(p) + `<div class="chapter-work">${workMarkup(p)}</div>`;
     workRoot.appendChild(section);
   });
   // spreads show a soft placeholder tone where they'll be, until they've loaded
@@ -493,6 +486,73 @@
     } else { visible = true; schedule(); }
     document.addEventListener("visibilitychange", schedule);
   });
+
+  // ────────────────────────────────────────────────────────────
+  // THE STORY APPEARS as you scroll down to it. A project's story (the
+  // summary, then Challenge, Approach and Outcome) and the About text
+  // don't show at all at first. Each paragraph's words appear one by
+  // one, in reading order, as it rises up the screen, so it's all there
+  // by the time it reaches the middle, and its small heading appears
+  // with its first word. Scroll back up and it disappears again below
+  // that point, so it reads the same way every time. It only ever
+  // follows your scrolling: nothing is held or moved for you. Each
+  // project's number and name slide up into place as it arrives (About's
+  // and Contact's simply show). With "reduce motion" on, all of it
+  // simply shows.
+  // ────────────────────────────────────────────────────────────
+  const INK_FROM = 0.92, INK_TO = 0.58;               // where the words start and finish appearing, as a share of the way down the screen
+  const inks = [];
+  if (!reducedMotion) {
+    document.querySelectorAll("[data-ink], [data-ink-whole]").forEach(el => {
+      let words = [];
+      if (el.hasAttribute("data-ink-whole")) {          // something that appears all at once (the names Dozer was seen with)
+        words = [el];
+        el.classList.add("is-inking-whole");
+      } else {
+        const parts = el.textContent.split(/(\s+)/);
+        el.textContent = "";
+        parts.forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { el.appendChild(document.createTextNode(part)); return; }
+          const w = document.createElement("span");
+          w.className = "w";
+          w.textContent = part;
+          el.appendChild(w);
+          words.push(w);
+        });
+        el.classList.add("is-inking");
+      }
+      // its small heading (Challenge, say) appears with its first word
+      const beat = el.closest(".beat");
+      const label = beat ? beat.querySelector(":scope > .beat-label") : null;
+      if (label) label.classList.add("is-inking-label");
+      inks.push({ el, words, label, shown: 0 });
+    });
+  }
+  function inkAll(){
+    if (!inks.length) return;
+    const vh = window.innerHeight, from = vh * INK_FROM, to = vh * INK_TO;
+    inks.forEach(b => {
+      const r = b.el.getBoundingClientRect();
+      // 0 when its first line comes up past "from", 1 when its last line reaches "to"
+      const p = Math.max(0, Math.min(1, (from - r.top) / (from - to + r.height)));
+      const k = Math.round(p * b.words.length);
+      if (k === b.shown) return;
+      if (k > b.shown) for (let i = b.shown; i < k; i++) b.words[i].classList.add("is-in");
+      else for (let i = k; i < b.shown; i++) b.words[i].classList.remove("is-in");
+      if (b.label) b.label.classList.toggle("is-in", k > 0);
+      b.shown = k;
+    });
+  }
+  if (!reducedMotion && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("chapters-slide");
+    const chapterIO = new IntersectionObserver(es => es.forEach(en => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add("is-in");
+      chapterIO.unobserve(en.target);
+    }), { rootMargin: "0px 0px -10% 0px" });
+    document.querySelectorAll(".project .chapter").forEach(c => chapterIO.observe(c));   // projects only: About and Contact just show
+  }
 
   // focus rings show for keyboard users only, never after a click or tap
   document.querySelectorAll(".model3d-stage, .strip").forEach(el => {
@@ -783,20 +843,6 @@
   });
 
   // ────────────────────────────────────────────────────────────
-  // SIDEBAR stays beside the work on wide screens. One that fits the
-  // window pins to the top; a taller one scrolls until its last line
-  // is showing and stays there, so the column never goes empty.
-  // ────────────────────────────────────────────────────────────
-  const rails = Array.from(document.querySelectorAll(".section .rail"));
-  function fitRails(){
-    const headH = document.querySelector(".runhead").offsetHeight;
-    rails.forEach(r => {
-      const room = window.innerHeight - headH;
-      r.style.top = (r.offsetHeight <= room ? headH : Math.round(window.innerHeight - r.offsetHeight - 16)) + "px";
-    });
-  }
-
-  // ────────────────────────────────────────────────────────────
   // GETTING AROUND
   // The bar along the top names the section you're in, like a book's
   // running head. Your name goes back to the top; the section's name
@@ -814,7 +860,7 @@
   const pagerPrev = document.getElementById("pager-prev");
   const pagerNext = document.getElementById("pager-next");
   const sections = Array.from(document.querySelectorAll(".section")).map(s => {
-    const num = s.querySelector(".rail-num"), name = s.querySelector(".rail-name");
+    const num = s.querySelector(".chapter-num"), name = s.querySelector(".chapter-title");
     const p = s.id.indexOf("project-") === 0 ? projectById[s.id.slice(8)] : null;
     return { el: s, num: num ? num.textContent : "", label: name ? name.textContent : "", year: p ? p.year : "" };
   });
@@ -866,8 +912,10 @@
     root.style.scrollBehavior = was;
   }
   const docTop = el => el.getBoundingClientRect().top + window.scrollY;
+  // a chapter lands with its rule a little way under the bar at the top
+  const LAND_GAP = 14;
   const targetY = el => Math.max(0, Math.min(root.scrollHeight - window.innerHeight,
-    el === hero ? 0 : Math.round(docTop(el) - runhead.offsetHeight)));
+    el === hero ? 0 : Math.round(docTop(el) - runhead.offsetHeight - LAND_GAP)));
   // Browsers keep what you're looking at still when something higher up
   // the page changes size (a picture finishing loading, say). Browsers
   // that can't do that keep the section you went to in place by hand for
@@ -947,6 +995,7 @@
     const scrollable = root.scrollHeight - window.innerHeight;
     if (progressBar) progressBar.style.width = (scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0) + "%";
     document.body.classList.toggle("is-scrolled", window.scrollY > window.innerHeight * 0.8);
+    inkAll();
     ticking = false;
   }
   window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
@@ -955,7 +1004,7 @@
   // START: size everything, wait for the intro (intro.js) to hand
   // over, then type the name and bring in the work
   // ────────────────────────────────────────────────────────────
-  function layoutAll(){ fitName(); sizeStrip(); fitRails(); viewers.forEach(v => v.layout()); keepHeld(); }
+  function layoutAll(){ fitName(); sizeStrip(); viewers.forEach(v => v.layout()); keepHeld(); inkAll(); }
   // Phones change their reported height as the browser bar hides while
   // scrolling; only a real width change (e.g. rotating) re-sizes the
   // strip there, so the page never jumps under your thumb.
@@ -965,7 +1014,7 @@
     lastW = viewW();
     fitName();
     if (widthChanged || finePointer) { sizeStrip(); viewers.forEach(v => v.layout()); }   // the spread slider too
-    fitRails();
+    inkAll();
   });
   layoutAll();
   window.addEventListener("load", layoutAll);

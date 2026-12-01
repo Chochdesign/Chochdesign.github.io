@@ -26,8 +26,11 @@
   /* motion: the same curve as After Effects' Easy Ease, everywhere */
   --easy: cubic-bezier(0.33, 0, 0.67, 1);
 
-  /* the grid: sidebar (text) + main (the work) */
-  --col-rail: minmax(17.5rem, 1fr);
+  /* the grid: the margin (numbers and small headings) + the main column
+     (names and the story); the work under them is the main column's
+     width, centred on the page */
+  --margin-min: 17.5rem;
+  --col-margin: minmax(var(--margin-min), 1fr);
   --col-main: minmax(0, 3fr);
 }
 /* phones and tablets: the intro plays on the page colour instead of orange,
@@ -41,7 +44,7 @@
 }
 
 *{ box-sizing: border-box; }
-html{ scroll-behavior: smooth; scroll-padding-top: var(--runhead-h); }
+html{ scroll-behavior: smooth; scroll-padding-top: calc(var(--runhead-h) + 14px); }   /* 14px: LAND_GAP in script.js */
 @media (prefers-reduced-motion: reduce){
   html{ scroll-behavior: auto; }
   *, *::before, *::after{ animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; transition-delay: 0s !important; }
@@ -86,41 +89,39 @@ h1, h2, h3, p, ol, ul, figure{ margin: 0; }
    ──────────────────────────────────────────────────────────── */
 /* 1. display: your name, section numbers, project names.
       A plain sans serif (Geist) at its heaviest weight. */
-.hero-name, .rail-num, .rail-name, .hero-index-num{
+.hero-name, .chapter-num, .chapter-title, .hero-index-num{
   font-family: var(--f-display);
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: -0.03em;
 }
 .hero-name{ letter-spacing: -0.04em; }
-/* 2. lede: tagline, summaries, about */
-.hero-tagline, .rail-summary, .section-lede{
+/* 2. lede: tagline, each project's summary, the names it was seen with */
+.hero-tagline, .story-lede, .beat--detail .switcher{
   font-family: var(--f-text);
   font-weight: 500;
   letter-spacing: -0.005em;
 }
 /* 3. body: everything else you read */
-.rail-block p, .rail-detail p{
+.beat-text{
   font-family: var(--f-text);
   font-weight: 400;
-  font-size: 1rem;
-  line-height: 1.55;
 }
 /* 4. label: small headings, nav, buttons, the intro's welcome line */
-.rail-label, .media-label, .hero-nav a, .ctl-btn, .wip-badge, .pager-link, .skip-link, .intro-welcome{
+.beat-label, .run-label, .hero-nav a, .ctl-btn, .wip-badge, .pager-link, .skip-link, .intro-welcome{
   font-family: var(--f-mono);
   font-weight: 500;
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   line-height: 1.2;
   letter-spacing: 0.07em;
   text-transform: uppercase;
 }
 /* 5. meta: small info lines, counters, captions */
-.rail-facts, .hero-role, .hero-index-year, .strip-cap, .model3d-note, .section-menu-year,
-.runhead, .contact-social, .model3d-loading, .model3d-hint, .viewer-count, .viewer-tip{
+.chapter-facts, .hero-role, .hero-index-year, .strip-cap, .model3d-note, .section-menu-year,
+.runhead, .model3d-loading, .model3d-hint, .viewer-count, .viewer-tip{
   font-family: var(--f-mono);
   font-weight: 400;
-  font-size: 0.78rem;
+  font-size: 0.86rem;
   line-height: 1.45;
   letter-spacing: 0;
 }
@@ -196,7 +197,7 @@ h1, h2, h3, p, ol, ul, figure{ margin: 0; }
   display: flex; gap: 0.6em; align-items: center;
   height: var(--runhead-h);
   padding: 0 var(--gutter);
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   background: var(--paper);
   color: var(--grey);
   white-space: nowrap;
@@ -377,7 +378,7 @@ h1, h2, h3, p, ol, ul, figure{ margin: 0; }
   gap: 1rem;
   padding: 1.1rem 0 1.25rem;
 }
-.hero-tagline{ font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.3; max-width: 28ch; }
+.hero-tagline{ font-size: clamp(1.2rem, 1.7vw, 1.55rem); line-height: 1.25; max-width: 28ch; }
 .hero-index-wrap{ display: flex; align-items: flex-end; gap: var(--gutter); min-width: 0; }
 .hero-index{
   flex: 1 1 auto; min-width: 0;
@@ -400,7 +401,7 @@ h1, h2, h3, p, ol, ul, figure{ margin: 0; }
 .hero-index-row.is-current,
 .hero-index-row:hover{ color: var(--ink); border-top-color: var(--ink); }
 .hero-index-num{ font-size: 1.6rem; line-height: 0.9; }
-.hero-index-title{ font-weight: 600; font-size: 1rem; line-height: 1.2; }
+.hero-index-title{ font-weight: 600; font-size: 1.1rem; line-height: 1.2; }
 .hero-index-year{ grid-column: 2; }
 
 /* intro: after the name is typed, the work slides in from the right
@@ -413,7 +414,7 @@ h1, h2, h3, p, ol, ul, figure{ margin: 0; }
 .hero.is-in .hero-sub{ clip-path: inset(0 0 0 0); transform: none; transition: clip-path 0.9s var(--easy) 0.3s, transform 0.9s var(--easy) 0.3s; }
 
 @media (min-width: 900px){
-  .hero-sub{ grid-template-columns: var(--col-rail) var(--col-main); column-gap: var(--gutter); align-items: end; }
+  .hero-sub{ grid-template-columns: var(--col-margin) var(--col-main); column-gap: var(--gutter); align-items: end; }
   .hero-index{ gap: var(--gutter); }
 }
 @media (max-width: 599px){
@@ -435,48 +436,66 @@ h1, h2, h3, p, ol, ul, figure{ margin: 0; }
 }
 
 /* ────────────────────────────────────────────────────────────
-   SECTIONS: every project, plus About and Contact.
-   Sidebar (a quarter) = the text. Main (three quarters) = the work.
+   CHAPTERS: every project, plus About and Contact, reads like a
+   chapter of a book. It opens under a heavy rule with its number, name
+   and small info; then comes its story; then the work. On wide screens
+   the opening and the story sit on the same two columns as the opening
+   screen: the margin (a quarter of the width) for the number and the
+   small headings, and the main column (three quarters) for the name
+   and the text. The work is centred on the page below them. On phones
+   it all stacks, and the work runs edge to edge.
    ──────────────────────────────────────────────────────────── */
-.section{
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  border-bottom: 1px solid var(--line);
-}
-.rail{ padding: var(--gutter); }
-.section-main{ padding: var(--gutter); display: flex; flex-direction: column; gap: 3rem; min-width: 0; }
-
-/* phones: number, name and info first, then the main visual, then the
-   text, then the rest of the work. Imagery runs edge to edge. */
-.project{ grid-template-areas: "head" "primary" "body" "secondary"; }
-.project .rail, .project .section-main{ display: contents; }
-.project .rail-head{ grid-area: head; padding: 2.25rem var(--gutter) 1.25rem; }
-.project .media-primary{ grid-area: primary; min-width: 0; }
-.project .rail-body{ grid-area: body; padding: 1.75rem var(--gutter) 2.5rem; }
-.project .media-secondary{ grid-area: secondary; min-width: 0; padding-bottom: 2.5rem; display: flex; flex-direction: column; gap: 1rem; }
-.project .model3d-foot, .project .media-label{ margin-left: var(--gutter); margin-right: var(--gutter); }
-
+.section{ padding: 0 var(--gutter) clamp(4.5rem, 9vw, 8rem); }
+.chapter, .beat{ display: grid; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 900px){
-  .section{ grid-template-columns: var(--col-rail) var(--col-main); }
-  .rail{ border-right: 1px solid var(--line); position: sticky; top: var(--runhead-h); align-self: start; }
-  .project{ grid-template-areas: "rail main"; }
-  .project .rail{ display: block; grid-area: rail; }
-  .project .rail-head, .project .rail-body{ padding: 0; }
-  .project .rail-body{ margin-top: 1.75rem; }
-  .project .section-main{ display: flex; grid-area: main; gap: 1rem; }
-  .project .media-secondary{ padding-bottom: 0; }
-  .project .model3d-foot, .project .media-label{ margin-left: 0; margin-right: 0; }
+  .chapter, .beat{ grid-template-columns: var(--col-margin) var(--col-main); column-gap: var(--gutter); }
 }
 
-/* ---- sidebar: identical for every section ---- */
-.rail-num{ display: block; font-size: clamp(3.75rem, 7vw, 7rem); line-height: 0.78; letter-spacing: -0.045em; }
-.rail-name{ margin-top: 0.8rem; font-size: clamp(1.9rem, 2.7vw, 2.8rem); line-height: 0.92; }
-.rail-facts{ list-style: none; padding: 0; margin-top: 1rem; display: grid; gap: 0.2rem; color: var(--grey); }
-.rail-body{ max-width: 60ch; }
-.rail-summary{ font-size: clamp(1.1rem, 1.35vw, 1.25rem); line-height: 1.32; }
-.rail-block{ margin-top: 1.4rem; }
-.rail-label{ color: var(--grey); margin-bottom: 0.4rem; }
-.rail-detail{ margin-top: 1.75rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+/* ---- the opening, and the break from the chapter before ---- */
+.chapter{
+  border-top: 2px solid var(--ink);
+  padding-top: clamp(1rem, 1.8vw, 1.75rem);
+  margin-bottom: clamp(3rem, 7vw, 6.5rem);
+}
+.chapter-num{ display: block; font-size: clamp(3rem, 7vw, 7rem); line-height: 0.86; letter-spacing: -0.045em; }
+.chapter-title{ margin-top: 0.35rem; font-size: clamp(2.6rem, 7vw, 7rem); line-height: 0.86; }
+.chapter-facts{ list-style: none; padding: 0; margin-top: 0.25rem; display: grid; gap: 0.2rem; font-size: 0.95rem; color: var(--grey); }
+@media (min-width: 900px){
+  .chapter-num{ grid-column: 1; grid-row: 1 / span 2; align-self: start; }
+  .chapter-title{ grid-column: 2; margin-top: 0; }
+  .chapter-facts{ grid-column: 2; display: flex; flex-wrap: wrap; gap: 0.3rem 2.5rem; }
+}
+/* a project's number and name slide up into place as it arrives
+   (script.js); each slides out from behind its own edge. About's and
+   Contact's simply show. */
+.chapter-num, .chapter-title{ overflow: hidden; padding-bottom: 0.04em; }
+.chapter-num > span, .chapter-title > span{ display: inline-block; transition: transform 1s var(--easy); }
+.chapter-title > span{ transition-delay: 0.08s; }
+.chapters-slide .project .chapter:not(.is-in) .chapter-num > span,
+.chapters-slide .project .chapter:not(.is-in) .chapter-title > span{ transform: translateY(105%); }
+
+/* ---- the story: the summary, then Challenge, Approach and Outcome,
+   then any detail, each small heading in the margin beside its text ---- */
+.story{ margin-bottom: clamp(3.5rem, 8vw, 7rem); }
+.beat{ align-items: baseline; }
+.beat + .beat{ margin-top: clamp(2.25rem, 4.5vw, 3.75rem); }
+.beat-label, .run-label{ font-size: 0.86rem; }
+.beat-label{ color: var(--grey); margin-bottom: 0.6rem; }
+@media (min-width: 900px){
+  .beat-label{ grid-column: 1; margin-bottom: 0; }
+  .beat > :not(.beat-label){ grid-column: 2; }
+}
+.story-lede{ max-width: 22em; font-size: clamp(1.6rem, 3.1vw, 3rem); line-height: 1.14; letter-spacing: -0.015em; }
+.beat-text{ max-width: 30em; font-size: clamp(1.22rem, 1.95vw, 1.8rem); line-height: 1.42; letter-spacing: -0.005em; }
+.beat-body > * + *{ margin-top: 1.1rem; }
+.beat-list{ list-style: none; padding: 0; font-size: clamp(1.22rem, 1.95vw, 1.8rem); line-height: 1.42; }
+.beat-image img{ display: block; width: 100%; max-width: 15rem; height: auto; }
+/* a detail beside its heading: the names it was seen with switch one
+   to the next at the summary's size, a single line tall */
+.beat--detail{ align-items: center; }
+.beat--detail:has(.beat-image){ align-items: start; }
+.beat--detail .switcher:not(.is-static){ font-size: clamp(1.6rem, 3.1vw, 3rem); line-height: 1.1; height: 1.1em; letter-spacing: -0.015em; }
+.beat--detail .switcher.is-static{ font-size: clamp(1.22rem, 1.95vw, 1.8rem); line-height: 1.42; }
 /* names that switch by themselves (Dozer's "As seen with"):
    capitals in the body font */
 .switcher{
@@ -496,31 +515,41 @@ h1, h2, h3, p, ol, ul, figure{ margin: 0; }
 .switcher-item.is-on{ transform: none; }
 .switcher-item.is-off{ transform: translateY(-105%); }
 .switcher.is-static{ height: auto; font-family: var(--f-text); font-size: 1rem; font-weight: 500; text-transform: none; line-height: 1.5; }
-/* in a project's details the names are body-sized, so the window is exactly
-   one line tall (otherwise the top of the next name peeks in underneath) */
-.rail-detail .switcher:not(.is-static){ height: 1.55em; }
-.rail-detail-image{ margin: 0.4rem 0 0.9rem; }
-.rail-detail-image img{ display: block; width: 46%; max-width: 12rem; height: auto; margin: 0 auto; }   /* centred in the sidebar */
+
+/* the story appears word by word as you scroll down to it (script.js):
+   until then it doesn't show at all, and each small heading appears
+   with the first word of its text */
+.is-inking .w, .is-inking-label, .is-inking-whole, .beat-image{ transition: opacity 0.45s var(--easy); }
+.is-inking .w:not(.is-in), .is-inking-label:not(.is-in), .is-inking-whole:not(.is-in),
+.is-inking-label:not(.is-in) + .beat-body .beat-image{ opacity: 0; }
 
 /* ────────────────────────────────────────────────────────────
-   THE WORK: every image at the full width of the main column, one
-   under another, never cropped. Each run (the spreads, each bird, the
-   process) starts with a small heading.
+   THE WORK, after the story: centred on the page, every image the
+   width of the main column above it, one under another, never cropped.
+   Each run (the 3D model, the spreads, each bird) starts with a small
+   heading, under a fine line.
    ──────────────────────────────────────────────────────────── */
-.media-stack{ display: flex; flex-direction: column; gap: 1rem; }
-.media-stack > img, .media-stack .spread-img{ display: block; width: 100%; height: auto; }
-.media-run{ display: flex; flex-direction: column; }
-.media-label{
-  margin-top: 2rem;
+.run{ margin: 0 auto; }
+@media (min-width: 900px){
+  .run{ width: calc(100% - var(--gutter) - max(var(--margin-min), (100% - var(--gutter)) / 4)); }
+}
+.run + .run{ margin-top: clamp(2.5rem, 5vw, 4rem); }
+.run-label{
   margin-bottom: 0.75rem;
   padding-top: 0.75rem;
   border-top: 1px solid var(--line);
   color: var(--grey);
 }
-.media-primary > .media-label{ margin-top: 0; }   /* a project that opens with a heading */
+.run-body{ min-width: 0; }
+@media (max-width: 899px){
+  .run-body{ margin: 0 calc(-1 * var(--gutter)); }   /* phones: the work runs edge to edge */
+  .run-body .model3d-foot, .run-body .viewer-foot{ padding: 0 var(--gutter); }
+}
+.media-stack{ display: flex; flex-direction: column; gap: 1rem; }
+.media-stack > img, .media-stack .spread-img{ display: block; width: 100%; height: auto; }
 .media-placeholder{
   aspect-ratio: 16 / 10; display: flex; align-items: flex-end; justify-content: flex-end; padding: 0.75rem;
-  font-family: var(--f-mono); font-size: 0.78rem; color: var(--grey);
+  font-family: var(--f-mono); font-size: 0.86rem; color: var(--grey);
   background: repeating-linear-gradient(135deg, var(--paper) 0 2px, var(--line) 2px 3px);
 }
 
@@ -536,7 +565,7 @@ h1, h2, h3, p, ol, ul, figure{ margin: 0; }
   position: absolute; left: 50%; top: 50%;
   transform: translate(-50%, -50%);
   padding: 0.7rem 1.05rem;
-  font-size: 0.78rem;
+  font-size: 0.86rem;
   color: var(--paper);
   background: var(--ink);
   white-space: nowrap;
@@ -671,30 +700,43 @@ h1, h2, h3, p, ol, ul, figure{ margin: 0; }
 /* ────────────────────────────────────────────────────────────
    ABOUT + CONTACT
    ──────────────────────────────────────────────────────────── */
-.section--text .section-main{ padding-top: 0; }
-@media (min-width: 900px){ .section--text .section-main{ padding-top: var(--gutter); } }
+.section--text .story{ margin-bottom: 0; }
 /* the last section fills the screen, so that like every other section it
    can come up to the top: going to it (or to About) lands right on it */
 #contact{ min-height: calc(100vh - var(--runhead-h) - 3.25rem); align-content: start; }
 @supports (height: 100svh){ #contact{ min-height: calc(100svh - var(--runhead-h) - 3.25rem); } }
-/* the About text and your email: the same heavy sans serif as your name */
+/* the About text and your email: the same heavy sans serif as your name,
+   at the size of a project's summary. About and Contact are each one
+   tight block: the text (or the email) sits close under the line above
+   it, and Contact's links close under the email. */
+.section--text .chapter{ margin-bottom: 0.45rem; }   /* About's text and Contact's email sit close under the line above them */
+.contact-main{ display: flex; flex-direction: column; align-items: flex-start; gap: 0.45rem; min-width: 0; }
+@media (pointer: coarse){ .contact-main{ gap: 0; } }   /* the links' own room for a thumb is gap enough */
 .section-lede{
-  max-width: 30ch; font-size: clamp(1.35rem, 2.4vw, 2.1rem); line-height: 1.25;
+  max-width: 30ch; font-size: clamp(1.6rem, 3.1vw, 3rem); line-height: 1.18;
   font-family: var(--f-display); font-weight: 900; letter-spacing: -0.02em;
 }
 .contact-email{
-  display: inline-block; align-self: flex-start; max-width: 100%;
+  max-width: 100%;
   font-family: var(--f-display); font-weight: 900;
-  font-size: clamp(1.1rem, 4.2vw, 3rem); letter-spacing: -0.03em;
+  font-size: min(clamp(1.6rem, 3.1vw, 3rem), 5.2vw);   /* the summary's size, smaller on a phone so it stays on one line */
+  line-height: 1.18; letter-spacing: -0.025em;
   text-decoration: none;
-  background: linear-gradient(currentColor, currentColor) left bottom / 100% 3px no-repeat;
-  padding-bottom: 0.1em;
+  background: linear-gradient(currentColor, currentColor) left bottom / 100% 2px no-repeat;
+  padding-bottom: 0.12em;
   white-space: nowrap;
   transition: color 0.35s var(--easy);
 }
 .contact-email:hover{ color: var(--grey); }
-.contact-social{ list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
-.contact-social a{ display: inline-block; padding: 0.55rem 0; text-decoration: underline; text-underline-offset: 0.2em; }
+/* your links: the size of a project's text */
+.contact-social{
+  list-style: none; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 0 1.6rem;
+  font-family: var(--f-text); font-size: clamp(1.22rem, 1.95vw, 1.8rem); line-height: 1.42;
+}
+.contact-social a{ display: inline-block; padding: 0.3rem 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; transition: color 0.35s var(--easy); }
+.contact-social a:hover{ color: var(--grey); }
+@media (pointer: coarse){ .contact-social a{ padding: 0.55rem 0; } }   /* easy to tap */
 
 /* ────────────────────────────────────────────────────────────
    ALONG THE BOTTOM: only appears once you've scrolled down. The

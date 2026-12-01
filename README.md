@@ -1,6 +1,6 @@
 # Morgan Chochinov — Portfolio Site
 
-A static portfolio website built around a single design concept: the book *S, M, L, XL* by Rem Koolhaas and Bruce Mau. The site treats itself like a printed book: a running head, numbered chapters, and one consistent sidebar alongside each project's work. It opens with your CHOCH logo animation on neon orange (on phones and tablets, on the page colour); when the pieces snap together the orange turns into the page colour and fades into the site. Then the name types itself out and work from every project slides past underneath, sized so the first project already shows on the first screen. Every project then shows its work at full size: each image at the full width of the work column, one under another, except Dozer's whole issue, which shows one spread at a time with a slider bar under it that runs through every spread.
+A static portfolio website built around a single design concept: the book *S, M, L, XL* by Rem Koolhaas and Bruce Mau. The site treats itself like a printed book: a running head, and every project opening like a numbered chapter, its story told first and then its work. It opens with your CHOCH logo animation on neon orange (on phones and tablets, on the page colour); when the pieces snap together the orange turns into the page colour and fades into the site. Then the name types itself out and work from every project slides past underneath, sized so the first project already shows on the first screen. Every project then opens like a chapter: a heavy rule, its number and name, then its story, which appears word by word as you scroll down to it, and then its work, centred on the page: each image the width of the main column, one under another, except Dozer's whole issue, which shows one spread at a time with a slider bar under it that runs through every spread.
 
 No build step, no framework, no dependencies beyond two Google Fonts. Everything renders from a single data file.
 
@@ -49,11 +49,11 @@ Open `index.html` in a browser — that's it, it runs locally with no server nee
 - **Palette:** paper `#F0EFE9`, ink `#121212`, grey `#6E6D67`, line `#C7C5BB`, plus the intro's neon orange `#FF5F1F` — all defined as CSS custom properties at the top of `style.css`.
 - **Type:** just one sans serif and one mono. Geist for everything you read: its heaviest weight (Black, 900) for your name, the section numbers, the project names, the numbers in the opening index, the About text and your email, and regular weights for the summaries and body text. Geist Mono for small labels, info lines, buttons and the intro's welcome line. Every piece of text uses one of six roles, defined once at the top of `style.css`: display, lede, body, label, meta, button.
 - **Chapter numbering:** projects are numbered 01/02/03 in the order they appear in the `projects` array in `data.js`.
-- **One grid everywhere:** every project, About and Contact use the same two columns: a sidebar (a quarter of the width) for the text and the work (three quarters) as big as it can be. The opening screen's tagline and index line up with the same columns. On phones everything stacks and the imagery runs edge to edge, and each project runs number and name, then its main visual, then its text, then the rest of the work.
-- **One sidebar format:** number, name, small info (year, role, specs), a one- or two-sentence summary, then Challenge / Approach / Outcome, then an optional detail block. On wide screens the sidebar stays beside the work while you scroll; if it's taller than the window, it scrolls until its last line is showing and stays there.
+- **One grid everywhere:** every project, About and Contact use the same two columns as the opening screen's tagline and index: the margin (a quarter of the width) for the chapter number and every small heading, and the main column (three quarters) for the name and the story. The work below them is the main column's width, centred on the page. On phones everything stacks in that same order and the work runs edge to edge.
+- **One chapter format:** a heavy rule, the number and name, the small info (year, role, specs), then the story: the summary (big), Challenge / Approach / Outcome and an optional detail. Then the work. See *Each project, like a chapter* below.
 - **Imagery is never cropped, boxed or stretched.** Every project's work stacks one image under another at the full width of the work column: Arsvita's 3D model and spreads, Dozer's photos, The Pecking Order's birds. Dozer's Issue 02 shows one spread at a time instead, as big as fits the screen, with a slider bar to go through it (see *The spread slider* below). The opening strip shows every image at its own shape.
 - **Getting around:** the running head along the top is clickable (your name goes to the top, the section's name lists every section), and a bar along the bottom goes to the previous or next section. See *Getting around* below.
-- **Motion:** every slide on the site uses the same curve as After Effects' Easy Ease. Nothing fades in; the only fade is the intro handing over to the site. The strip and the 3D model move on their own, and each has a Pause button (an accessibility requirement for anything that moves for more than 5 seconds). With "reduce motion" turned on in the device's settings, none of them move by themselves. Dozer's spread slider never animates: each spread simply replaces the last.
+- **Motion:** every slide on the site uses the same curve as After Effects' Easy Ease. Each project's number and name slide up into place as it arrives, and its story appears word by word as you scroll (it only ever follows your scrolling). Otherwise nothing fades in; the only fade is the intro handing over to the site. The strip and the 3D model move on their own, and each has a Pause button (an accessibility requirement for anything that moves for more than 5 seconds). With "reduce motion" turned on in the device's settings, none of them move by themselves, and every story simply shows. Dozer's spread slider never animates: each spread simply replaces the last.
 - All of the content options are documented in the comment block at the top of `data.js`.
 
 ## The intro
@@ -73,6 +73,16 @@ Before anything else, your CHOCH logo animation plays full screen on neon orange
 After the intro, your name types itself out across the full width of the page in Geist Black (it's sized to fit exactly, on any screen). Then the work slides in from the right: work from every project, in order (all of Arsvita's spreads, then 24 of Dozer's photos and spreads picked evenly from start to finish, then The Pecking Order's finished birds), each at its own shape, in a gentle rhythm of sizes. It slides along to the next image every 1.5 seconds (change `STRIP_SLIDE_MS` and `STRIP_HOLD_MS` near the top of the strip code in `script.js` to adjust), loops back to the start seamlessly, and can be dragged or swiped. It keeps going round on its own; Pause stops it. Any image that can't be found is simply left out. Each image is captioned with its project and links to it, and the matching project lights up in the index underneath. The whole opening screen is kept shorter than the window so the start of project 01 is always visible below it.
 
 It builds itself from the images in `data.js`, so it stays up to date as you add or remove work. To show a hand-picked set instead, add a `reel` list (see the notes at the top of `data.js`).
+
+## Each project, like a chapter
+
+Each project opens the way a chapter of a book does, so there's a clear break before every one:
+
+- **The opening:** a heavy rule across the page, then the chapter number in the margin and the project's name beside it, as big as the chapter numbers, with the small info underneath (year, role, specs). A project's number and name slide up into place as it comes onto the screen (About's and Contact's simply show).
+- **The story comes first.** The summary, big, then Challenge, Approach and Outcome, then the detail (the names Dozer was seen with, The Pecking Order's logo). Each small heading sits in the margin beside its text.
+- **The story appears as you scroll.** The summary, Challenge, Approach, Outcome and the About text don't show at all at first. Each paragraph's words appear one by one, in reading order, as it rises up the screen, so it's all there by the time it reaches the middle, and its small heading appears with its first word. Scroll back up and it disappears again below that point, so it reads the same way every time. It only follows your scrolling: nothing is held in place or moved for you. With "reduce motion" on, it all simply shows. To have it appear sooner or later, change `INK_FROM` and `INK_TO` at the top of that part of `script.js` (where on the screen the words start and finish appearing, as a share of the way down).
+- **Then the work, centred on the page,** every image the width of the main column. Each run of it starts with a small heading under a fine line ("The book", "Inside the book", each bird's name).
+- About and Contact open the same way, without the slide, and each is one tight block: About's text sits close under its small info, and Contact has your email close under its line, then your links right under the email. The gaps between them match the gap between every chapter's name and its small info.
 
 ## Getting around
 
@@ -109,7 +119,7 @@ images/arsvita/3d-poster.webp   with the Arsvita spreads
 
 ## The spreads
 
-Arsvita's and The Pecking Order's spreads show at the full width of the work column, one under another, the same way Dozer's photos do. Dozer's whole issue, far longer, is a spread slider instead (below). Each run starts with a small heading: "Inside the book" for Arsvita (under the 3D model), "Issue 02, cover to cover" for Dozer (after the photos), and each bird's name for The Pecking Order. Change a heading with `spreadsLabel` in `data.js`.
+Arsvita's and The Pecking Order's spreads show at the full width of the work column, one under another, the same way Dozer's photos do. Dozer's whole issue, far longer, is a spread slider instead (below). Each run starts with a small heading: "Inside the book" for Arsvita (after the 3D model, which is headed "The book"), "Issue 02, cover to cover" for Dozer (after the photos), and each bird's name for The Pecking Order. Change a heading with `spreadsLabel` in `data.js`.
 
 - **The page never jumps.** Each spread's space is held at the project's `aspect` (the width ÷ height of one spread) while it loads, in a soft placeholder tone until the picture arrives. Spreads load as they come near the screen, not all at once.
 - **Covers sit centred at the same height as the spreads,** the size of one page. Put `cover` in the file's name (`cover.webp`, `back-cover.webp`) and screen readers call it the front or back cover; every other spread is read out as "spread 12 of 81".
@@ -165,7 +175,7 @@ The opening strip keeps every image sharp on its own: an image is never shown bi
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261107c">
+<link rel="stylesheet" href="style.css?v=20261201g">
 <!-- the intro covers the page from the very first frame (intro.js takes it
      from there). It plays when the page opens at the top, so a link straight
      to a section (…/#work) goes straight there, and a reload starts at the top.
@@ -258,35 +268,38 @@ The opening strip keeps every image sharp on its own: an image is never shown bi
     <div id="work-sections"></div>
   </section>
 
+  <!-- About and Contact open like every project: under a heavy rule,
+       with their number and name, then the text -->
   <section id="about" class="section section--text" aria-labelledby="about-title">
-    <div class="rail">
-      <div class="rail-head">
-        <span class="rail-num">04</span>
-        <h2 class="rail-name" id="about-title">About</h2>
-        <ul class="rail-facts">
-          <li id="about-location"></li>
-          <li>Identity, print and systems work</li>
-        </ul>
-      </div>
-    </div>
-    <div class="section-main">
-      <p id="about-bio" class="section-lede"></p>
+    <header class="chapter">
+      <span class="chapter-num"><span>04</span></span>
+      <h2 class="chapter-title" id="about-title"><span>About</span></h2>
+      <ul class="chapter-facts">
+        <li id="about-location"></li>
+        <li>Identity, print and systems work</li>
+      </ul>
+    </header>
+    <div class="story">
+      <div class="beat beat--lede"><p id="about-bio" class="section-lede" data-ink></p></div>
     </div>
   </section>
 
   <section id="contact" class="section section--text" aria-labelledby="contact-title">
-    <div class="rail">
-      <div class="rail-head">
-        <span class="rail-num">05</span>
-        <h2 class="rail-name" id="contact-title">Contact</h2>
-        <ul class="rail-facts">
-          <li id="contact-status"></li>
-        </ul>
+    <header class="chapter">
+      <span class="chapter-num"><span>05</span></span>
+      <h2 class="chapter-title" id="contact-title"><span>Contact</span></h2>
+      <ul class="chapter-facts">
+        <li id="contact-status"></li>
+      </ul>
+    </header>
+    <!-- your email, then your links, close under the heading -->
+    <div class="story">
+      <div class="beat beat--lede">
+        <div class="contact-main">
+          <a id="contact-email" class="contact-email" href="#"></a>
+          <ul id="contact-social" class="contact-social"></ul>
+        </div>
       </div>
-    </div>
-    <div class="section-main">
-      <a id="contact-email" class="contact-email" href="#"></a>
-      <ul id="contact-social" class="contact-social"></ul>
     </div>
   </section>
 
@@ -302,10 +315,10 @@ The opening strip keeps every image sharp on its own: an image is never shown bi
 
 <!-- "?v=..." makes browsers fetch these files fresh after an update.
      When you change style.css or a .js file, change the number here (and on style.css above). -->
-<script src="data.js?v=20261107c"></script>
-<script src="intro.js?v=20261107c"></script>
-<script src="arsvita-3d.js?v=20261107c"></script>
-<script src="script.js?v=20261107c"></script>
+<script src="data.js?v=20261201g"></script>
+<script src="intro.js?v=20261201g"></script>
+<script src="arsvita-3d.js?v=20261201g"></script>
+<script src="script.js?v=20261201g"></script>
 </body>
 </html>
 
@@ -342,8 +355,11 @@ The opening strip keeps every image sharp on its own: an image is never shown bi
   /* motion: the same curve as After Effects' Easy Ease, everywhere */
   --easy: cubic-bezier(0.33, 0, 0.67, 1);
 
-  /* the grid: sidebar (text) + main (the work) */
-  --col-rail: minmax(17.5rem, 1fr);
+  /* the grid: the margin (numbers and small headings) + the main column
+     (names and the story); the work under them is the main column's
+     width, centred on the page */
+  --margin-min: 17.5rem;
+  --col-margin: minmax(var(--margin-min), 1fr);
   --col-main: minmax(0, 3fr);
 }
 /* phones and tablets: the intro plays on the page colour instead of orange,
@@ -357,7 +373,7 @@ The opening strip keeps every image sharp on its own: an image is never shown bi
 }
 
 *{ box-sizing: border-box; }
-html{ scroll-behavior: smooth; scroll-padding-top: var(--runhead-h); }
+html{ scroll-behavior: smooth; scroll-padding-top: calc(var(--runhead-h) + 14px); }   /* 14px: LAND_GAP in script.js */
 @media (prefers-reduced-motion: reduce){
   html{ scroll-behavior: auto; }
   *, *::before, *::after{ animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; transition-delay: 0s !important; }
@@ -402,41 +418,39 @@ h1, h2, h3, p, ol, ul, figure{ margin: 0; }
    ──────────────────────────────────────────────────────────── */
 /* 1. display: your name, section numbers, project names.
       A plain sans serif (Geist) at its heaviest weight. */
-.hero-name, .rail-num, .rail-name, .hero-index-num{
+.hero-name, .chapter-num, .chapter-title, .hero-index-num{
   font-family: var(--f-display);
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: -0.03em;
 }
 .hero-name{ letter-spacing: -0.04em; }
-/* 2. lede: tagline, summaries, about */
-.hero-tagline, .rail-summary, .section-lede{
+/* 2. lede: tagline, each project's summary, the names it was seen with */
+.hero-tagline, .story-lede, .beat--detail .switcher{
   font-family: var(--f-text);
   font-weight: 500;
   letter-spacing: -0.005em;
 }
 /* 3. body: everything else you read */
-.rail-block p, .rail-detail p{
+.beat-text{
   font-family: var(--f-text);
   font-weight: 400;
-  font-size: 1rem;
-  line-height: 1.55;
 }
 /* 4. label: small headings, nav, buttons, the intro's welcome line */
-.rail-label, .media-label, .hero-nav a, .ctl-btn, .wip-badge, .pager-link, .skip-link, .intro-welcome{
+.beat-label, .run-label, .hero-nav a, .ctl-btn, .wip-badge, .pager-link, .skip-link, .intro-welcome{
   font-family: var(--f-mono);
   font-weight: 500;
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   line-height: 1.2;
   letter-spacing: 0.07em;
   text-transform: uppercase;
 }
 /* 5. meta: small info lines, counters, captions */
-.rail-facts, .hero-role, .hero-index-year, .strip-cap, .model3d-note, .section-menu-year,
-.runhead, .contact-social, .model3d-loading, .model3d-hint, .viewer-count, .viewer-tip{
+.chapter-facts, .hero-role, .hero-index-year, .strip-cap, .model3d-note, .section-menu-year,
+.runhead, .model3d-loading, .model3d-hint, .viewer-count, .viewer-tip{
   font-family: var(--f-mono);
   font-weight: 400;
-  font-size: 0.78rem;
+  font-size: 0.86rem;
   line-height: 1.45;
   letter-spacing: 0;
 }
@@ -512,7 +526,7 @@ h1, h2, h3, p, ol, ul, figure{ margin: 0; }
   display: flex; gap: 0.6em; align-items: center;
   height: var(--runhead-h);
   padding: 0 var(--gutter);
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   background: var(--paper);
   color: var(--grey);
   white-space: nowrap;
@@ -693,7 +707,7 @@ h1, h2, h3, p, ol, ul, figure{ margin: 0; }
   gap: 1rem;
   padding: 1.1rem 0 1.25rem;
 }
-.hero-tagline{ font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.3; max-width: 28ch; }
+.hero-tagline{ font-size: clamp(1.2rem, 1.7vw, 1.55rem); line-height: 1.25; max-width: 28ch; }
 .hero-index-wrap{ display: flex; align-items: flex-end; gap: var(--gutter); min-width: 0; }
 .hero-index{
   flex: 1 1 auto; min-width: 0;
@@ -716,7 +730,7 @@ h1, h2, h3, p, ol, ul, figure{ margin: 0; }
 .hero-index-row.is-current,
 .hero-index-row:hover{ color: var(--ink); border-top-color: var(--ink); }
 .hero-index-num{ font-size: 1.6rem; line-height: 0.9; }
-.hero-index-title{ font-weight: 600; font-size: 1rem; line-height: 1.2; }
+.hero-index-title{ font-weight: 600; font-size: 1.1rem; line-height: 1.2; }
 .hero-index-year{ grid-column: 2; }
 
 /* intro: after the name is typed, the work slides in from the right
@@ -729,7 +743,7 @@ h1, h2, h3, p, ol, ul, figure{ margin: 0; }
 .hero.is-in .hero-sub{ clip-path: inset(0 0 0 0); transform: none; transition: clip-path 0.9s var(--easy) 0.3s, transform 0.9s var(--easy) 0.3s; }
 
 @media (min-width: 900px){
-  .hero-sub{ grid-template-columns: var(--col-rail) var(--col-main); column-gap: var(--gutter); align-items: end; }
+  .hero-sub{ grid-template-columns: var(--col-margin) var(--col-main); column-gap: var(--gutter); align-items: end; }
   .hero-index{ gap: var(--gutter); }
 }
 @media (max-width: 599px){
@@ -751,48 +765,66 @@ h1, h2, h3, p, ol, ul, figure{ margin: 0; }
 }
 
 /* ────────────────────────────────────────────────────────────
-   SECTIONS: every project, plus About and Contact.
-   Sidebar (a quarter) = the text. Main (three quarters) = the work.
+   CHAPTERS: every project, plus About and Contact, reads like a
+   chapter of a book. It opens under a heavy rule with its number, name
+   and small info; then comes its story; then the work. On wide screens
+   the opening and the story sit on the same two columns as the opening
+   screen: the margin (a quarter of the width) for the number and the
+   small headings, and the main column (three quarters) for the name
+   and the text. The work is centred on the page below them. On phones
+   it all stacks, and the work runs edge to edge.
    ──────────────────────────────────────────────────────────── */
-.section{
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  border-bottom: 1px solid var(--line);
-}
-.rail{ padding: var(--gutter); }
-.section-main{ padding: var(--gutter); display: flex; flex-direction: column; gap: 3rem; min-width: 0; }
-
-/* phones: number, name and info first, then the main visual, then the
-   text, then the rest of the work. Imagery runs edge to edge. */
-.project{ grid-template-areas: "head" "primary" "body" "secondary"; }
-.project .rail, .project .section-main{ display: contents; }
-.project .rail-head{ grid-area: head; padding: 2.25rem var(--gutter) 1.25rem; }
-.project .media-primary{ grid-area: primary; min-width: 0; }
-.project .rail-body{ grid-area: body; padding: 1.75rem var(--gutter) 2.5rem; }
-.project .media-secondary{ grid-area: secondary; min-width: 0; padding-bottom: 2.5rem; display: flex; flex-direction: column; gap: 1rem; }
-.project .model3d-foot, .project .media-label{ margin-left: var(--gutter); margin-right: var(--gutter); }
-
+.section{ padding: 0 var(--gutter) clamp(4.5rem, 9vw, 8rem); }
+.chapter, .beat{ display: grid; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 900px){
-  .section{ grid-template-columns: var(--col-rail) var(--col-main); }
-  .rail{ border-right: 1px solid var(--line); position: sticky; top: var(--runhead-h); align-self: start; }
-  .project{ grid-template-areas: "rail main"; }
-  .project .rail{ display: block; grid-area: rail; }
-  .project .rail-head, .project .rail-body{ padding: 0; }
-  .project .rail-body{ margin-top: 1.75rem; }
-  .project .section-main{ display: flex; grid-area: main; gap: 1rem; }
-  .project .media-secondary{ padding-bottom: 0; }
-  .project .model3d-foot, .project .media-label{ margin-left: 0; margin-right: 0; }
+  .chapter, .beat{ grid-template-columns: var(--col-margin) var(--col-main); column-gap: var(--gutter); }
 }
 
-/* ---- sidebar: identical for every section ---- */
-.rail-num{ display: block; font-size: clamp(3.75rem, 7vw, 7rem); line-height: 0.78; letter-spacing: -0.045em; }
-.rail-name{ margin-top: 0.8rem; font-size: clamp(1.9rem, 2.7vw, 2.8rem); line-height: 0.92; }
-.rail-facts{ list-style: none; padding: 0; margin-top: 1rem; display: grid; gap: 0.2rem; color: var(--grey); }
-.rail-body{ max-width: 60ch; }
-.rail-summary{ font-size: clamp(1.1rem, 1.35vw, 1.25rem); line-height: 1.32; }
-.rail-block{ margin-top: 1.4rem; }
-.rail-label{ color: var(--grey); margin-bottom: 0.4rem; }
-.rail-detail{ margin-top: 1.75rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+/* ---- the opening, and the break from the chapter before ---- */
+.chapter{
+  border-top: 2px solid var(--ink);
+  padding-top: clamp(1rem, 1.8vw, 1.75rem);
+  margin-bottom: clamp(3rem, 7vw, 6.5rem);
+}
+.chapter-num{ display: block; font-size: clamp(3rem, 7vw, 7rem); line-height: 0.86; letter-spacing: -0.045em; }
+.chapter-title{ margin-top: 0.35rem; font-size: clamp(2.6rem, 7vw, 7rem); line-height: 0.86; }
+.chapter-facts{ list-style: none; padding: 0; margin-top: 0.25rem; display: grid; gap: 0.2rem; font-size: 0.95rem; color: var(--grey); }
+@media (min-width: 900px){
+  .chapter-num{ grid-column: 1; grid-row: 1 / span 2; align-self: start; }
+  .chapter-title{ grid-column: 2; margin-top: 0; }
+  .chapter-facts{ grid-column: 2; display: flex; flex-wrap: wrap; gap: 0.3rem 2.5rem; }
+}
+/* a project's number and name slide up into place as it arrives
+   (script.js); each slides out from behind its own edge. About's and
+   Contact's simply show. */
+.chapter-num, .chapter-title{ overflow: hidden; padding-bottom: 0.04em; }
+.chapter-num > span, .chapter-title > span{ display: inline-block; transition: transform 1s var(--easy); }
+.chapter-title > span{ transition-delay: 0.08s; }
+.chapters-slide .project .chapter:not(.is-in) .chapter-num > span,
+.chapters-slide .project .chapter:not(.is-in) .chapter-title > span{ transform: translateY(105%); }
+
+/* ---- the story: the summary, then Challenge, Approach and Outcome,
+   then any detail, each small heading in the margin beside its text ---- */
+.story{ margin-bottom: clamp(3.5rem, 8vw, 7rem); }
+.beat{ align-items: baseline; }
+.beat + .beat{ margin-top: clamp(2.25rem, 4.5vw, 3.75rem); }
+.beat-label, .run-label{ font-size: 0.86rem; }
+.beat-label{ color: var(--grey); margin-bottom: 0.6rem; }
+@media (min-width: 900px){
+  .beat-label{ grid-column: 1; margin-bottom: 0; }
+  .beat > :not(.beat-label){ grid-column: 2; }
+}
+.story-lede{ max-width: 22em; font-size: clamp(1.6rem, 3.1vw, 3rem); line-height: 1.14; letter-spacing: -0.015em; }
+.beat-text{ max-width: 30em; font-size: clamp(1.22rem, 1.95vw, 1.8rem); line-height: 1.42; letter-spacing: -0.005em; }
+.beat-body > * + *{ margin-top: 1.1rem; }
+.beat-list{ list-style: none; padding: 0; font-size: clamp(1.22rem, 1.95vw, 1.8rem); line-height: 1.42; }
+.beat-image img{ display: block; width: 100%; max-width: 15rem; height: auto; }
+/* a detail beside its heading: the names it was seen with switch one
+   to the next at the summary's size, a single line tall */
+.beat--detail{ align-items: center; }
+.beat--detail:has(.beat-image){ align-items: start; }
+.beat--detail .switcher:not(.is-static){ font-size: clamp(1.6rem, 3.1vw, 3rem); line-height: 1.1; height: 1.1em; letter-spacing: -0.015em; }
+.beat--detail .switcher.is-static{ font-size: clamp(1.22rem, 1.95vw, 1.8rem); line-height: 1.42; }
 /* names that switch by themselves (Dozer's "As seen with"):
    capitals in the body font */
 .switcher{
@@ -812,31 +844,41 @@ h1, h2, h3, p, ol, ul, figure{ margin: 0; }
 .switcher-item.is-on{ transform: none; }
 .switcher-item.is-off{ transform: translateY(-105%); }
 .switcher.is-static{ height: auto; font-family: var(--f-text); font-size: 1rem; font-weight: 500; text-transform: none; line-height: 1.5; }
-/* in a project's details the names are body-sized, so the window is exactly
-   one line tall (otherwise the top of the next name peeks in underneath) */
-.rail-detail .switcher:not(.is-static){ height: 1.55em; }
-.rail-detail-image{ margin: 0.4rem 0 0.9rem; }
-.rail-detail-image img{ display: block; width: 46%; max-width: 12rem; height: auto; margin: 0 auto; }   /* centred in the sidebar */
+
+/* the story appears word by word as you scroll down to it (script.js):
+   until then it doesn't show at all, and each small heading appears
+   with the first word of its text */
+.is-inking .w, .is-inking-label, .is-inking-whole, .beat-image{ transition: opacity 0.45s var(--easy); }
+.is-inking .w:not(.is-in), .is-inking-label:not(.is-in), .is-inking-whole:not(.is-in),
+.is-inking-label:not(.is-in) + .beat-body .beat-image{ opacity: 0; }
 
 /* ────────────────────────────────────────────────────────────
-   THE WORK: every image at the full width of the main column, one
-   under another, never cropped. Each run (the spreads, each bird, the
-   process) starts with a small heading.
+   THE WORK, after the story: centred on the page, every image the
+   width of the main column above it, one under another, never cropped.
+   Each run (the 3D model, the spreads, each bird) starts with a small
+   heading, under a fine line.
    ──────────────────────────────────────────────────────────── */
-.media-stack{ display: flex; flex-direction: column; gap: 1rem; }
-.media-stack > img, .media-stack .spread-img{ display: block; width: 100%; height: auto; }
-.media-run{ display: flex; flex-direction: column; }
-.media-label{
-  margin-top: 2rem;
+.run{ margin: 0 auto; }
+@media (min-width: 900px){
+  .run{ width: calc(100% - var(--gutter) - max(var(--margin-min), (100% - var(--gutter)) / 4)); }
+}
+.run + .run{ margin-top: clamp(2.5rem, 5vw, 4rem); }
+.run-label{
   margin-bottom: 0.75rem;
   padding-top: 0.75rem;
   border-top: 1px solid var(--line);
   color: var(--grey);
 }
-.media-primary > .media-label{ margin-top: 0; }   /* a project that opens with a heading */
+.run-body{ min-width: 0; }
+@media (max-width: 899px){
+  .run-body{ margin: 0 calc(-1 * var(--gutter)); }   /* phones: the work runs edge to edge */
+  .run-body .model3d-foot, .run-body .viewer-foot{ padding: 0 var(--gutter); }
+}
+.media-stack{ display: flex; flex-direction: column; gap: 1rem; }
+.media-stack > img, .media-stack .spread-img{ display: block; width: 100%; height: auto; }
 .media-placeholder{
   aspect-ratio: 16 / 10; display: flex; align-items: flex-end; justify-content: flex-end; padding: 0.75rem;
-  font-family: var(--f-mono); font-size: 0.78rem; color: var(--grey);
+  font-family: var(--f-mono); font-size: 0.86rem; color: var(--grey);
   background: repeating-linear-gradient(135deg, var(--paper) 0 2px, var(--line) 2px 3px);
 }
 
@@ -852,7 +894,7 @@ h1, h2, h3, p, ol, ul, figure{ margin: 0; }
   position: absolute; left: 50%; top: 50%;
   transform: translate(-50%, -50%);
   padding: 0.7rem 1.05rem;
-  font-size: 0.78rem;
+  font-size: 0.86rem;
   color: var(--paper);
   background: var(--ink);
   white-space: nowrap;
@@ -987,30 +1029,43 @@ h1, h2, h3, p, ol, ul, figure{ margin: 0; }
 /* ────────────────────────────────────────────────────────────
    ABOUT + CONTACT
    ──────────────────────────────────────────────────────────── */
-.section--text .section-main{ padding-top: 0; }
-@media (min-width: 900px){ .section--text .section-main{ padding-top: var(--gutter); } }
+.section--text .story{ margin-bottom: 0; }
 /* the last section fills the screen, so that like every other section it
    can come up to the top: going to it (or to About) lands right on it */
 #contact{ min-height: calc(100vh - var(--runhead-h) - 3.25rem); align-content: start; }
 @supports (height: 100svh){ #contact{ min-height: calc(100svh - var(--runhead-h) - 3.25rem); } }
-/* the About text and your email: the same heavy sans serif as your name */
+/* the About text and your email: the same heavy sans serif as your name,
+   at the size of a project's summary. About and Contact are each one
+   tight block: the text (or the email) sits close under the line above
+   it, and Contact's links close under the email. */
+.section--text .chapter{ margin-bottom: 0.45rem; }   /* About's text and Contact's email sit close under the line above them */
+.contact-main{ display: flex; flex-direction: column; align-items: flex-start; gap: 0.45rem; min-width: 0; }
+@media (pointer: coarse){ .contact-main{ gap: 0; } }   /* the links' own room for a thumb is gap enough */
 .section-lede{
-  max-width: 30ch; font-size: clamp(1.35rem, 2.4vw, 2.1rem); line-height: 1.25;
+  max-width: 30ch; font-size: clamp(1.6rem, 3.1vw, 3rem); line-height: 1.18;
   font-family: var(--f-display); font-weight: 900; letter-spacing: -0.02em;
 }
 .contact-email{
-  display: inline-block; align-self: flex-start; max-width: 100%;
+  max-width: 100%;
   font-family: var(--f-display); font-weight: 900;
-  font-size: clamp(1.1rem, 4.2vw, 3rem); letter-spacing: -0.03em;
+  font-size: min(clamp(1.6rem, 3.1vw, 3rem), 5.2vw);   /* the summary's size, smaller on a phone so it stays on one line */
+  line-height: 1.18; letter-spacing: -0.025em;
   text-decoration: none;
-  background: linear-gradient(currentColor, currentColor) left bottom / 100% 3px no-repeat;
-  padding-bottom: 0.1em;
+  background: linear-gradient(currentColor, currentColor) left bottom / 100% 2px no-repeat;
+  padding-bottom: 0.12em;
   white-space: nowrap;
   transition: color 0.35s var(--easy);
 }
 .contact-email:hover{ color: var(--grey); }
-.contact-social{ list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
-.contact-social a{ display: inline-block; padding: 0.55rem 0; text-decoration: underline; text-underline-offset: 0.2em; }
+/* your links: the size of a project's text */
+.contact-social{
+  list-style: none; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 0 1.6rem;
+  font-family: var(--f-text); font-size: clamp(1.22rem, 1.95vw, 1.8rem); line-height: 1.42;
+}
+.contact-social a{ display: inline-block; padding: 0.3rem 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; transition: color 0.35s var(--easy); }
+.contact-social a:hover{ color: var(--grey); }
+@media (pointer: coarse){ .contact-social a{ padding: 0.55rem 0; } }   /* easy to tap */
 
 /* ────────────────────────────────────────────────────────────
    ALONG THE BOTTOM: only appears once you've scrolled down. The
@@ -1334,40 +1389,46 @@ body.is-scrolled .pager{ transform: none; visibility: visible; transition: trans
   currentStripProject();
 
   // ────────────────────────────────────────────────────────────
-  // PROJECTS: one template for every project.
-  // Sidebar: number, name, small info, then the short text.
-  // Main column: the work.
+  // PROJECTS: one template for every project, read like a chapter of a
+  // book. It opens under a heavy rule with its number, name and small
+  // info. Then comes its story (the summary, then Challenge, Approach
+  // and Outcome), which appears word by word as you scroll down to it.
+  // Then the work, centred on the page. On wide screens the number and
+  // the story's small headings sit in the margin on the left.
   // ────────────────────────────────────────────────────────────
-  function railMarkup(p){
+  function chapterMarkup(p){
     const facts = [p.year, p.role, p.dimensions].filter(Boolean).map(f => `<li>${esc(f)}</li>`).join("");
-    const block = (label, text) => text
-      ? `<div class="rail-block"><h3 class="rail-label">${esc(label)}</h3><p>${esc(text)}</p></div>` : "";
+    return `
+      <header class="chapter">
+        <span class="chapter-num"><span>${esc(p.scale)}</span></span>
+        <h2 class="chapter-title" id="project-title-${esc(p.id)}"><span>${esc(p.title)}</span></h2>
+        <ul class="chapter-facts">${facts}</ul>
+      </header>`;
+  }
+  function storyMarkup(p){
+    const beat = (label, text) => text
+      ? `<div class="beat"><h3 class="beat-label">${esc(label)}</h3><p class="beat-text" data-ink>${esc(text)}</p></div>` : "";
     let detail = "";
     if (p.detail) {
       const dt = p.detail;
       let inner = "";
       if (dt.items && dt.switch) {
-        inner = `<p class="switcher" aria-label="${esc(dt.items.join(", "))}">${dt.items.map((it, i) =>
+        inner = `<p class="switcher" data-ink-whole aria-label="${esc(dt.items.join(", "))}">${dt.items.map((it, i) =>
           `<span class="switcher-item${i === 0 ? " is-on" : ""}" aria-hidden="true">${esc(it)}</span>`).join("")}</p>`;
       } else if (dt.items) {
-        inner = `<ul class="rail-detail-list">${dt.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>`;
+        inner = `<ul class="beat-list">${dt.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>`;
       } else {
-        inner = `${dt.image ? `<div class="rail-detail-image"><img src="${esc(dt.image)}" alt="${esc(p.title)} logo" loading="lazy"></div>` : ""}
-                 ${dt.text ? `<p>${esc(dt.text)}</p>` : ""}`;
+        inner = `${dt.image ? `<div class="beat-image"><img src="${esc(dt.image)}" alt="${esc(p.title)} logo" loading="lazy"></div>` : ""}
+                 ${dt.text ? `<p class="beat-text" data-ink>${esc(dt.text)}</p>` : ""}`;
       }
-      detail = `<div class="rail-detail"><h3 class="rail-label">${esc(dt.label)}</h3>${inner}</div>`;
+      detail = `<div class="beat beat--detail"><h3 class="beat-label">${esc(dt.label)}</h3><div class="beat-body">${inner}</div></div>`;
     }
     return `
-      <div class="rail-head">
-        <span class="rail-num">${esc(p.scale)}</span>
-        <h2 class="rail-name">${esc(p.title)}</h2>
-        <ul class="rail-facts">${facts}</ul>
-      </div>
-      <div class="rail-body">
-        ${p.summary ? `<p class="rail-summary">${esc(p.summary)}</p>` : ""}
-        ${block("Challenge", p.challenge)}
-        ${block("Approach", p.process)}
-        ${block(p.outcomeLabel || "Outcome", p.outcome)}
+      <div class="story">
+        ${p.summary ? `<div class="beat beat--lede"><p class="story-lede" data-ink>${esc(p.summary)}</p></div>` : ""}
+        ${beat("Challenge", p.challenge)}
+        ${beat("Approach", p.process)}
+        ${beat(p.outcomeLabel || "Outcome", p.outcome)}
         ${detail}
       </div>`;
   }
@@ -1440,20 +1501,17 @@ body.is-scrolled .pager{ transform: none; visibility: visible; transition: trans
       </div>`;
   }
 
-  // The work, as runs of images: the 3D model, the photos, the spreads,
-  // each bird, the process, each run under its own small heading (the
-  // photos have none). The very first image is the "primary": on
-  // phones it sits between the project's name and its text, and everything
-  // else follows the text. Every image runs the full width of the column,
-  // one under another, never cropped.
-  function mediaMarkup(p){
+  // The work, after the story, as runs: the 3D model, the photos, the
+  // spreads, each bird, the process, each under its own small heading
+  // (the photos have none). It's centred on the page, every image the
+  // width of the main column, one under another, never cropped.
+  function workMarkup(p){
     const runs = [];
-    if (p.model3d && p.model3d.src) runs.push({ bare: true, items: [model3dMarkup(p)] });
+    if (p.model3d && p.model3d.src) runs.push({ label: p.model3d.label, bare: true, items: [model3dMarkup(p)] });
     const spreads = p.spreads || [];
     const photos = (p.images || []).filter(src => spreads.indexOf(src) < 0);
     if (photos.length) runs.push({ items: photos.map((src, i) =>
-      // the first photo loads straight away, as it's near the top of the project
-      `<img src="${esc(src)}" alt="${esc(p.title)}, photo ${i + 1} of ${photos.length}" loading="${i === 0 ? "eager" : "lazy"}" decoding="async">`) });
+      `<img src="${esc(src)}" alt="${esc(p.title)}, photo ${i + 1} of ${photos.length}" loading="lazy" decoding="async">`) });
     if (spreads.length > 1 && (p.slider || p.flipThrough)) {
       runs.push({ label: p.spreadsLabel || p.flipLabel, bare: true, items: [viewerMarkup(p, spreads)] });
     } else if (spreads.length) {
@@ -1471,15 +1529,12 @@ body.is-scrolled .pager{ transform: none; visibility: visible; transition: trans
     if (proc.length) runs.push({ label: "Process", items: proc.map(src =>
       `<img src="${esc(src)}" alt="${esc(p.title)}, process image" loading="lazy" decoding="async">`) });
     const filled = runs.filter(r => r.items.length);
-    if (!filled.length) return { primary: `<div class="media-placeholder">Images coming soon</div>`, secondary: "" };
-
-    const head = r => r.label ? `<h3 class="media-label">${esc(r.label)}</h3>` : "";
-    const stack = items => `<div class="media-stack">${items.join("")}</div>`;
-    const first = filled[0];
-    const primary = first.bare ? head(first) + first.items[0] : head(first) + stack(first.items.slice(0, 1));
-    let secondary = first.items.length > 1 ? stack(first.items.slice(1)) : "";
-    filled.slice(1).forEach(r => { secondary += `<div class="media-run">${head(r)}${r.bare ? r.items.join("") : stack(r.items)}</div>`; });
-    return { primary, secondary };
+    if (!filled.length) return `<div class="run"><div class="run-body"><div class="media-placeholder">Images coming soon</div></div></div>`;
+    return filled.map(r => `
+      <div class="run">
+        ${r.label ? `<h3 class="run-label">${esc(r.label)}</h3>` : ""}
+        <div class="run-body">${r.bare ? r.items.join("") : `<div class="media-stack">${r.items.join("")}</div>`}</div>
+      </div>`).join("");
   }
 
   const workRoot = document.getElementById("work-sections");
@@ -1488,14 +1543,7 @@ body.is-scrolled .pager{ transform: none; visibility: visible; transition: trans
     section.className = "section project";
     section.id = "project-" + p.id;
     section.setAttribute("aria-labelledby", "project-title-" + p.id);
-    const media = mediaMarkup(p);
-    section.innerHTML = `
-      <div class="rail">${railMarkup(p)}</div>
-      <div class="section-main">
-        <div class="media-primary">${media.primary}</div>
-        ${media.secondary ? `<div class="media-secondary">${media.secondary}</div>` : ""}
-      </div>`;
-    section.querySelector(".rail-name").id = "project-title-" + p.id;
+    section.innerHTML = chapterMarkup(p) + storyMarkup(p) + `<div class="chapter-work">${workMarkup(p)}</div>`;
     workRoot.appendChild(section);
   });
   // spreads show a soft placeholder tone where they'll be, until they've loaded
@@ -1549,6 +1597,73 @@ body.is-scrolled .pager{ transform: none; visibility: visible; transition: trans
     } else { visible = true; schedule(); }
     document.addEventListener("visibilitychange", schedule);
   });
+
+  // ────────────────────────────────────────────────────────────
+  // THE STORY APPEARS as you scroll down to it. A project's story (the
+  // summary, then Challenge, Approach and Outcome) and the About text
+  // don't show at all at first. Each paragraph's words appear one by
+  // one, in reading order, as it rises up the screen, so it's all there
+  // by the time it reaches the middle, and its small heading appears
+  // with its first word. Scroll back up and it disappears again below
+  // that point, so it reads the same way every time. It only ever
+  // follows your scrolling: nothing is held or moved for you. Each
+  // project's number and name slide up into place as it arrives (About's
+  // and Contact's simply show). With "reduce motion" on, all of it
+  // simply shows.
+  // ────────────────────────────────────────────────────────────
+  const INK_FROM = 0.92, INK_TO = 0.58;               // where the words start and finish appearing, as a share of the way down the screen
+  const inks = [];
+  if (!reducedMotion) {
+    document.querySelectorAll("[data-ink], [data-ink-whole]").forEach(el => {
+      let words = [];
+      if (el.hasAttribute("data-ink-whole")) {          // something that appears all at once (the names Dozer was seen with)
+        words = [el];
+        el.classList.add("is-inking-whole");
+      } else {
+        const parts = el.textContent.split(/(\s+)/);
+        el.textContent = "";
+        parts.forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { el.appendChild(document.createTextNode(part)); return; }
+          const w = document.createElement("span");
+          w.className = "w";
+          w.textContent = part;
+          el.appendChild(w);
+          words.push(w);
+        });
+        el.classList.add("is-inking");
+      }
+      // its small heading (Challenge, say) appears with its first word
+      const beat = el.closest(".beat");
+      const label = beat ? beat.querySelector(":scope > .beat-label") : null;
+      if (label) label.classList.add("is-inking-label");
+      inks.push({ el, words, label, shown: 0 });
+    });
+  }
+  function inkAll(){
+    if (!inks.length) return;
+    const vh = window.innerHeight, from = vh * INK_FROM, to = vh * INK_TO;
+    inks.forEach(b => {
+      const r = b.el.getBoundingClientRect();
+      // 0 when its first line comes up past "from", 1 when its last line reaches "to"
+      const p = Math.max(0, Math.min(1, (from - r.top) / (from - to + r.height)));
+      const k = Math.round(p * b.words.length);
+      if (k === b.shown) return;
+      if (k > b.shown) for (let i = b.shown; i < k; i++) b.words[i].classList.add("is-in");
+      else for (let i = k; i < b.shown; i++) b.words[i].classList.remove("is-in");
+      if (b.label) b.label.classList.toggle("is-in", k > 0);
+      b.shown = k;
+    });
+  }
+  if (!reducedMotion && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("chapters-slide");
+    const chapterIO = new IntersectionObserver(es => es.forEach(en => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add("is-in");
+      chapterIO.unobserve(en.target);
+    }), { rootMargin: "0px 0px -10% 0px" });
+    document.querySelectorAll(".project .chapter").forEach(c => chapterIO.observe(c));   // projects only: About and Contact just show
+  }
 
   // focus rings show for keyboard users only, never after a click or tap
   document.querySelectorAll(".model3d-stage, .strip").forEach(el => {
@@ -1839,20 +1954,6 @@ body.is-scrolled .pager{ transform: none; visibility: visible; transition: trans
   });
 
   // ────────────────────────────────────────────────────────────
-  // SIDEBAR stays beside the work on wide screens. One that fits the
-  // window pins to the top; a taller one scrolls until its last line
-  // is showing and stays there, so the column never goes empty.
-  // ────────────────────────────────────────────────────────────
-  const rails = Array.from(document.querySelectorAll(".section .rail"));
-  function fitRails(){
-    const headH = document.querySelector(".runhead").offsetHeight;
-    rails.forEach(r => {
-      const room = window.innerHeight - headH;
-      r.style.top = (r.offsetHeight <= room ? headH : Math.round(window.innerHeight - r.offsetHeight - 16)) + "px";
-    });
-  }
-
-  // ────────────────────────────────────────────────────────────
   // GETTING AROUND
   // The bar along the top names the section you're in, like a book's
   // running head. Your name goes back to the top; the section's name
@@ -1870,7 +1971,7 @@ body.is-scrolled .pager{ transform: none; visibility: visible; transition: trans
   const pagerPrev = document.getElementById("pager-prev");
   const pagerNext = document.getElementById("pager-next");
   const sections = Array.from(document.querySelectorAll(".section")).map(s => {
-    const num = s.querySelector(".rail-num"), name = s.querySelector(".rail-name");
+    const num = s.querySelector(".chapter-num"), name = s.querySelector(".chapter-title");
     const p = s.id.indexOf("project-") === 0 ? projectById[s.id.slice(8)] : null;
     return { el: s, num: num ? num.textContent : "", label: name ? name.textContent : "", year: p ? p.year : "" };
   });
@@ -1922,8 +2023,10 @@ body.is-scrolled .pager{ transform: none; visibility: visible; transition: trans
     root.style.scrollBehavior = was;
   }
   const docTop = el => el.getBoundingClientRect().top + window.scrollY;
+  // a chapter lands with its rule a little way under the bar at the top
+  const LAND_GAP = 14;
   const targetY = el => Math.max(0, Math.min(root.scrollHeight - window.innerHeight,
-    el === hero ? 0 : Math.round(docTop(el) - runhead.offsetHeight)));
+    el === hero ? 0 : Math.round(docTop(el) - runhead.offsetHeight - LAND_GAP)));
   // Browsers keep what you're looking at still when something higher up
   // the page changes size (a picture finishing loading, say). Browsers
   // that can't do that keep the section you went to in place by hand for
@@ -2003,6 +2106,7 @@ body.is-scrolled .pager{ transform: none; visibility: visible; transition: trans
     const scrollable = root.scrollHeight - window.innerHeight;
     if (progressBar) progressBar.style.width = (scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0) + "%";
     document.body.classList.toggle("is-scrolled", window.scrollY > window.innerHeight * 0.8);
+    inkAll();
     ticking = false;
   }
   window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
@@ -2011,7 +2115,7 @@ body.is-scrolled .pager{ transform: none; visibility: visible; transition: trans
   // START: size everything, wait for the intro (intro.js) to hand
   // over, then type the name and bring in the work
   // ────────────────────────────────────────────────────────────
-  function layoutAll(){ fitName(); sizeStrip(); fitRails(); viewers.forEach(v => v.layout()); keepHeld(); }
+  function layoutAll(){ fitName(); sizeStrip(); viewers.forEach(v => v.layout()); keepHeld(); inkAll(); }
   // Phones change their reported height as the browser bar hides while
   // scrolling; only a real width change (e.g. rotating) re-sizes the
   // strip there, so the page never jumps under your thumb.
@@ -2021,7 +2125,7 @@ body.is-scrolled .pager{ transform: none; visibility: visible; transition: trans
     lastW = viewW();
     fitName();
     if (widthChanged || finePointer) { sizeStrip(); viewers.forEach(v => v.layout()); }   // the spread slider too
-    fitRails();
+    inkAll();
   });
   layoutAll();
   window.addEventListener("load", layoutAll);
@@ -2390,17 +2494,19 @@ body.is-scrolled .pager{ transform: none; visibility: visible; transition: trans
   You never need to touch index.html, style.css, or script.js
   for content changes.
 
-  EVERY PROJECT USES THE SAME LAYOUT
-  The sidebar holds all of a project's text, always in this order:
+  EVERY PROJECT USES THE SAME LAYOUT, like a chapter of a book.
+  It opens under a heavy rule with its number, name and small info:
     - "scale"       the big number (01, 02, 03)
     - "title"       the project name
     - "year", "role", "dimensions"   the small info lines
-    - "summary"     one or two sentences: what it is
+  Then its story, which appears word by word as visitors scroll down
+  to it, always in this order:
+    - "summary"     one or two sentences: what it is (shown big)
     - "challenge", "process", "outcome"   three short blocks,
                     shown as Challenge / Approach / Outcome.
                     "outcomeLabel" renames the last one (e.g.
                     "Status" for work that's still in progress).
-    - "detail"      (optional) one small extra block at the bottom,
+    - "detail"      (optional) one small extra block at the end,
                     styled the same wherever it's used. Either a list
                     {label, items: [...]}, a list that switches from
                     name to name by itself {label, switch: true,
@@ -2409,15 +2515,16 @@ body.is-scrolled .pager{ transform: none; visibility: visible; transition: trans
                     when there's nothing worth adding.
   Keep each block to a sentence or two. Reviewers skim.
 
-  The main column holds the imagery: every image at the full width of
-  the column, one under another, never cropped. A project shows
+  Then the work, centred on the page: every image the width of the
+  main column, one under another, never cropped. A project shows
   whichever of these it has, in this order:
     - "model3d"   a 3D model that turns on its own, with its stand
                   fading away and coming back on a timer. Visitors can
                   drag it around to see every side.
                   Needs arsvita-3d.js next to script.js, plus
                   {src: the model file, poster: a still shown while
-                  it loads}. Used by Arsvita.
+                  it loads, label: its small heading (optional)}.
+                  Used by Arsvita.
     - "images"    photos, each at its own shape. Used by Dozer.
     - "spreads"   the publication's spreads, in order, under a small
                   heading ("spreadsLabel", e.g. "Inside the book").
@@ -2520,7 +2627,8 @@ const PORTFOLIO_DATA = {
 
       model3d: {
         src: "models/arsvita-3d-model.js",
-        poster: "images/arsvita/3d-poster.webp"
+        poster: "images/arsvita/3d-poster.webp",
+        label: "The book"                       // its small heading, in the margin
       },
       spreadsLabel: "Inside the book",
       aspect: 1.412,

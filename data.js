@@ -4,17 +4,19 @@
   You never need to touch index.html, style.css, or script.js
   for content changes.
 
-  EVERY PROJECT USES THE SAME LAYOUT
-  The sidebar holds all of a project's text, always in this order:
+  EVERY PROJECT USES THE SAME LAYOUT, like a chapter of a book.
+  It opens under a heavy rule with its number, name and small info:
     - "scale"       the big number (01, 02, 03)
     - "title"       the project name
     - "year", "role", "dimensions"   the small info lines
-    - "summary"     one or two sentences: what it is
+  Then its story, which appears word by word as visitors scroll down
+  to it, always in this order:
+    - "summary"     one or two sentences: what it is (shown big)
     - "challenge", "process", "outcome"   three short blocks,
                     shown as Challenge / Approach / Outcome.
                     "outcomeLabel" renames the last one (e.g.
                     "Status" for work that's still in progress).
-    - "detail"      (optional) one small extra block at the bottom,
+    - "detail"      (optional) one small extra block at the end,
                     styled the same wherever it's used. Either a list
                     {label, items: [...]}, a list that switches from
                     name to name by itself {label, switch: true,
@@ -23,15 +25,16 @@
                     when there's nothing worth adding.
   Keep each block to a sentence or two. Reviewers skim.
 
-  The main column holds the imagery: every image at the full width of
-  the column, one under another, never cropped. A project shows
+  Then the work, centred on the page: every image the width of the
+  main column, one under another, never cropped. A project shows
   whichever of these it has, in this order:
     - "model3d"   a 3D model that turns on its own, with its stand
                   fading away and coming back on a timer. Visitors can
                   drag it around to see every side.
                   Needs arsvita-3d.js next to script.js, plus
                   {src: the model file, poster: a still shown while
-                  it loads}. Used by Arsvita.
+                  it loads, label: its small heading (optional)}.
+                  Used by Arsvita.
     - "images"    photos, each at its own shape. Used by Dozer.
     - "spreads"   the publication's spreads, in order, under a small
                   heading ("spreadsLabel", e.g. "Inside the book").
@@ -134,7 +137,8 @@ const PORTFOLIO_DATA = {
 
       model3d: {
         src: "models/arsvita-3d-model.js",
-        poster: "images/arsvita/3d-poster.webp"
+        poster: "images/arsvita/3d-poster.webp",
+        label: "The book"                       // its small heading, in the margin
       },
       spreadsLabel: "Inside the book",
       aspect: 1.412,
